@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USMC Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="mac-titlebar">
+        <div class="mac-title">USMC Admin Server</div>
+    </div>
+
+    <div class="app-container">
+        <header class="top-header">
+            <div class="brand">
+                <h1>USMC Dashboard</h1>
+                <span id="global-stats"
+                    style="color:var(--text-secondary); font-size:13px; display:block; margin-top:4px;">Loading
+                    nodes...</span>
+            </div>
+            <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
+                <span id="header-time" style="font-size:12px;color:var(--text-secondary);font-family:monospace;"></span>
+                <button class="icon-btn" id="btn-kill-all" title="Kill All Checkers">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2">
+                        </polygon>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- ═══════════════════ DASHBOARD SECTION ══════════════════════ -->
+            <div class="content-section active" id="section-dashboard">
+
+                <!-- KPI Stat Cards Row -->
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(34,197,94,0.12);color:#22c55e;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="stat-label">Online Nodes</div>
+                            <div class="stat-value" id="dash-online">0</div>
+                        </div>
+                        <div class="stat-trend" id="trend-online"
+                            style="color:var(--text-secondary);font-size:11px;margin-left:auto;align-self:flex-end;">—
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(99,102,241,0.12);color:#6366f1;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="stat-label">Total Checked</div>
+                            <div class="stat-value" id="dash-checked">0</div>
+                        </div>
+                        <div class="stat-trend" id="trend-checked"
+                            style="color:var(--text-secondary);font-size:11px;margin-left:auto;align-self:flex-end;">—
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(234,179,8,0.12);color:#eab308;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="stat-label">Total Hits Found</div>
+                            <div class="stat-value" id="dash-hits">0</div>
+                        </div>
+                        <div class="stat-trend" id="trend-hits"
+                            style="color:var(--text-secondary);font-size:11px;margin-left:auto;align-self:flex-end;">—
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(239,68,68,0.12);color:#ef4444;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="stat-label">Hit Rate (per min)</div>
+                            <div class="stat-value" id="dash-rate">0</div>
+                        </div>
+                        <div class="stat-trend" id="trend-rate"
+                            style="color:var(--text-secondary);font-size:11px;margin-left:auto;align-self:flex-end;">—
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(14,165,233,0.12);color:#0ea5e9;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="7" height="9"></rect>
+                                <rect x="14" y="3" width="7" height="5"></rect>
+                                <rect x="14" y="12" width="7" height="9"></rect>
+                                <rect x="3" y="16" width="7" height="5"></rect>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="stat-label">Checking / Idle</div>
+                            <div class="stat-value"><span id="dash-checking">0</span><span
+                                    style="font-size:14px;color:var(--text-secondary);font-weight:500;"> / </span><span
+                                    id="dash-idle">0</span></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(168,85,247,0.12);color:#a855f7;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="stat-label">DB Accounts</div>
+                            <div class="stat-value" id="dash-db-count">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Charts Row -->
+                <div class="charts-row" style="display:flex;gap:16px;margin-bottom:16px;">
+                    <!-- Activity Line Chart (large) -->
+                    <div class="chart-container" style="flex:1.8;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                            <div>
+                                <h3 style="margin:0;font-size:16px;font-weight:600;">Hit Activity</h3>
+                                <span style="font-size:12px;color:var(--text-secondary);">Accounts found over
+                                    time</span>
+                            </div>
+                            <div style="display:flex;gap:8px;align-items:center;">
+                                <button class="icon-btn" id="btn-chart-palette" title="Change Theme"
+                                    style="padding:6px;width:30px;height:30px;border-radius:50%;border:1px solid #333;background:transparent;display:flex;align-items:center;justify-content:center;color:#a0a0a0;">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                                        <path
+                                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z">
+                                        </path>
+                                    </svg>
+                                </button>
+                                <button class="icon-btn" id="btn-chart-download" title="Download CSV"
+                                    style="padding:6px;width:30px;height:30px;border-radius:50%;border:1px solid #333;background:transparent;display:flex;align-items:center;justify-content:center;color:#a0a0a0;">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                </button>
+                                <button class="icon-btn" id="btn-chart-refresh" title="Refresh"
+                                    style="padding:6px;width:30px;height:30px;border-radius:50%;border:1px solid #333;background:transparent;display:flex;align-items:center;justify-content:center;color:#a0a0a0;">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                </button>
+                                <select class="action-btn" id="chart-time-filter"
+                                    style="background:var(--card-bg);color:var(--text-primary);border:1px solid #333;border-radius:16px;padding:5px 12px;font-family:'Inter';font-size:12px;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;">
+                                    <option value="hour">Past Hour</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">7 Days</option>
+                                    <option value="month" selected>30 Days</option>
+                                </select>
+                                <button class="action-btn text-danger" id="btn-reset-stats"
+                                    style="background:transparent;border:1px solid rgba(239,68,68,0.3);border-radius:12px;display:none;font-size:12px;">Reset</button>
+                            </div>
+                        </div>
+                        <div style="position: relative; width: 100%; height: 240px;">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Hit Types Doughnut -->
+                    <div class="chart-container" style="flex:0.8;display:flex;flex-direction:column;">
+                        <h3 style="margin:0 0 4px 0;font-size:16px;font-weight:600;">Hit Types</h3>
+                        <span style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">Distribution
+                            breakdown</span>
+                        <div style="position:relative;width:100%;min-height:220px;flex:1;">
+                            <canvas id="typesChart"></canvas>
+                            <div id="doughnut-center"
+                                style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;">
+                                <div style="font-size:22px;font-weight:700;" id="doughnut-total">0</div>
+                                <div style="font-size:11px;color:var(--text-secondary);">Total</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second Charts Row -->
+                <div class="charts-row" style="display:flex;gap:16px;margin-bottom:16px;">
+                    <!-- Checker Speed Bar Chart -->
+                    <div class="chart-container" style="flex:1;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                            <div>
+                                <h3 style="margin:0;font-size:15px;font-weight:600;">Speed per Node</h3>
+                                <span style="font-size:12px;color:var(--text-secondary);">Accounts/min per active
+                                    checker</span>
+                            </div>
+                        </div>
+                        <div style="position: relative; width: 100%; height: 180px;">
+                            <canvas id="speedChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Cumulative Check Progress -->
+                    <div class="chart-container" style="flex:1;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                            <div>
+                                <h3 style="margin:0;font-size:15px;font-weight:600;">Check Progress</h3>
+                                <span style="font-size:12px;color:var(--text-secondary);">Aggregated checked vs
+                                    total</span>
+                            </div>
+                            <span id="progress-pct"
+                                style="font-size:22px;font-weight:700;color:var(--text-primary);">0%</span>
+                        </div>
+                        <div
+                            style="background:#1e1e1e;border-radius:8px;height:12px;overflow:hidden;margin-bottom:14px;">
+                            <div id="global-progress-bar"
+                                style="height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);border-radius:8px;width:0%;transition:width 0.4s;">
+                            </div>
+                        </div>
+                        <div style="position: relative; width: 100%; height: 140px;">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Global App Status Card -->
+                    <div class="chart-container" style="flex:0.85;display:flex;flex-direction:column;min-height:300px;">
+                        <!-- Header with LED -->
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                            <h3 style="margin:0;font-size:15px;font-weight:600;">App Status</h3>
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <span id="status-led"
+                                    style="width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;display:inline-block;"></span>
+                                <span id="status-led-label"
+                                    style="font-size:12px;color:var(--text-secondary);">Online</span>
+                            </div>
+                        </div>
+
+                        <!-- Sub-tabs -->
+                        <div
+                            style="display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--border-color);padding-bottom:10px;">
+                            <button class="status-tab active" data-stab="control"
+                                style="flex:1;padding:6px 4px;font-size:11px;font-weight:600;border-radius:8px;background:#333;color:#fff;border:none;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center;gap:5px;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path
+                                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                                    </path>
+                                </svg>
+                                Control
+                            </button>
+                            <button class="status-tab" data-stab="update"
+                                style="flex:1;padding:6px 4px;font-size:11px;font-weight:600;border-radius:8px;background:transparent;color:var(--text-secondary);border:none;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center;gap:5px;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8-8-3.6-8-8z">
+                                    </path>
+                                </svg>
+                                Update
+                            </button>
+                            <button class="status-tab" data-stab="broadcast"
+                                style="flex:1;padding:6px 4px;font-size:11px;font-weight:600;border-radius:8px;background:transparent;color:var(--text-secondary);border:none;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center;gap:5px;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m3 11 18-5v12L3 14v-3z"></path>
+                                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                                </svg>
+                                Broadcast
+                            </button>
+                        </div>
+
+                        <!-- TAB: Control -->
+                        <div id="stab-control" class="stab-content"
+                            style="display:flex;flex-direction:column;gap:9px;flex:1;">
+                            <div class="stat-row" style="margin-top:0;">
+                                <span>Mode</span>
+                                <select id="app-status-mode"
+                                    style="background:#1e1e1e;color:white;border:1px solid #444;border-radius:8px;padding:4px 8px;font-family:'Inter';font-size:12px;">
+                                    <option value="online">Online</option>
+                                    <option value="offline">Maintenance</option>
+                                    <option value="update">Update Required</option>
+                                </select>
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Notice
+                                    Message</span>
+                                <textarea id="app-status-msg" placeholder="We'll be back soon..."
+                                    style="width:100%;height:60px;background:#1e1e1e;border:1px solid #444;color:white;padding:8px;border-radius:8px;resize:none;font-family:'Inter';font-size:12px;"></textarea>
+                            </div>
+                            <div class="stat-row" style="margin-top:0;">
+                                <span style="font-size:11px;">Est. Restore Time</span>
+                                <input type="text" id="app-est-time" placeholder="e.g. 2026-05-06 18:00"
+                                    style="background:#1e1e1e;color:white;border:1px solid #444;border-radius:6px;padding:4px 8px;width:160px;font-size:11px;">
+                            </div>
+                            <button id="btn-save-app-status"
+                                style="width:100%;background:var(--text-primary);color:var(--bg-main);border:none;padding:9px;border-radius:9px;cursor:pointer;font-weight:700;font-size:12px;transition:0.2s;margin-top:auto;">Push
+                                Status</button>
+                        </div>
+
+                        <!-- TAB: Update -->
+                        <div id="stab-update" class="stab-content"
+                            style="display:none;flex-direction:column;gap:9px;flex:1;">
+                            <div style="display:flex;gap:8px;">
+                                <div style="flex:1;">
+                                    <span
+                                        style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">New
+                                        Version</span>
+                                    <input type="text" id="app-new-version" placeholder="1.0.1"
+                                        style="background:#1e1e1e;color:white;border:1px solid #444;border-radius:6px;padding:5px 8px;width:100%;font-family:monospace;font-size:12px;">
+                                </div>
+                                <div style="display:flex;align-items:flex-end;gap:5px;padding-bottom:2px;">
+                                    <label style="font-size:11px;color:var(--text-secondary);">Force</label>
+                                    <input type="checkbox" id="app-force-update"
+                                        style="accent-color:#fff;width:15px;height:15px;cursor:pointer;">
+                                </div>
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Download
+                                    URL (.exe)</span>
+                                <input type="text" id="app-new-link" placeholder="https://..."
+                                    style="background:#1e1e1e;color:white;border:1px solid #444;border-radius:6px;padding:5px 8px;width:100%;font-size:11px;">
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Changelog</span>
+                                <textarea id="app-changelog" placeholder="- Fixed XGP detection&#10;- Improved speed"
+                                    style="width:100%;height:52px;background:#1e1e1e;border:1px solid #444;color:white;padding:7px;border-radius:8px;resize:none;font-family:monospace;font-size:11px;"></textarea>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-secondary);">
+                                <span>Outdated nodes: <b id="outdated-node-count"
+                                        style="color:var(--text-primary);">-</b></span>
+                                <button id="btn-save-update"
+                                    style="background:var(--text-primary);color:var(--bg-main);border:none;padding:7px 14px;border-radius:7px;cursor:pointer;font-weight:700;font-size:11px;">Push
+                                    Update</button>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Broadcast -->
+                        <div id="stab-broadcast" class="stab-content"
+                            style="display:none;flex-direction:column;gap:9px;flex:1;">
+                            <div class="stat-row" style="margin-top:0;">
+                                <span>Type</span>
+                                <select id="broadcast-type"
+                                    style="background:#1e1e1e;color:white;border:1px solid #444;border-radius:8px;padding:4px 8px;font-family:'Inter';font-size:12px;">
+                                    <option value="info">Info</option>
+                                    <option value="warning">Warning</option>
+                                    <option value="new">New Feature</option>
+                                    <option value="error">Error</option>
+                                </select>
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Message
+                                    (all online nodes)</span>
+                                <textarea id="broadcast-msg" placeholder="Server maintenance in 10 minutes..."
+                                    style="width:100%;height:70px;background:#1e1e1e;border:1px solid #444;color:white;padding:8px;border-radius:8px;resize:none;font-family:'Inter';font-size:11px;"></textarea>
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Image
+                                    URL (optional)</span>
+                                <input type="text" id="broadcast-img" placeholder="https://..."
+                                    style="background:#1e1e1e;color:white;border:1px solid #444;border-radius:6px;padding:5px 8px;width:100%;font-size:11px;">
+                            </div>
+                            <button id="btn-send-broadcast"
+                                style="width:100%;background:#ef4444;color:#fff;border:none;padding:9px;border-radius:9px;cursor:pointer;font-weight:700;font-size:12px;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:7px;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m3 11 18-5v12L3 14v-3z"></path>
+                                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                                </svg>
+                                Send to All Nodes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Recent Hits Table + Mini Stats -->
+                <div class="charts-row" style="display:flex;gap:16px;margin-bottom:16px;">
+                    <!-- Recent Hits Table -->
+                    <div class="chart-container" style="flex:1.5;overflow:hidden;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                            <div>
+                                <h3 style="margin:0;font-size:15px;font-weight:600;">Recent Hits</h3>
+                                <span style="font-size:12px;color:var(--text-secondary);">Last 20 found accounts</span>
+                            </div>
+                            <span id="recent-count"
+                                style="font-size:12px;color:var(--text-secondary);background:#2a2a2a;padding:4px 10px;border-radius:20px;">0
+                                total</span>
+                        </div>
+                        <div style="overflow-y:auto;max-height:310px;">
+                            <table id="recent-hits-table" style="width:100%;border-collapse:collapse;font-size:12px;">
+                                <thead>
+                                    <tr style="border-bottom:1px solid #333;">
+                                        <th
+                                            style="text-align:left;padding:8px 10px;color:var(--text-secondary);font-weight:500;white-space:nowrap;">
+                                            Type</th>
+                                        <th
+                                            style="text-align:left;padding:8px 10px;color:var(--text-secondary);font-weight:500;">
+                                            Account</th>
+                                        <th
+                                            style="text-align:left;padding:8px 10px;color:var(--text-secondary);font-weight:500;">
+                                            Node</th>
+                                        <th
+                                            style="text-align:right;padding:8px 10px;color:var(--text-secondary);font-weight:500;">
+                                            Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-hits-body">
+                                    <tr>
+                                        <td colspan="4"
+                                            style="padding:20px 10px;color:var(--text-secondary);text-align:center;">
+                                            Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Hit Types Bars (mini breakdown) -->
+                    <div class="chart-container" style="flex:0.5;display:flex;flex-direction:column;gap:10px;">
+                        <h3 style="margin:0 0 8px;font-size:15px;font-weight:600;">Type Breakdown</h3>
+                        <div id="type-bars-container" style="display:flex;flex-direction:column;gap:8px;flex:1;">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- End section-dashboard -->
+
+            <!-- ═══════════════════ CHECKERS / NODES SECTION ═══════════════════ -->
+            <div class="content-section" id="section-checkers">
+                <!-- Node Action & Filter Bar -->
+                <div class="node-action-bar"
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                    <h2 class="section-title" style="margin:0;">Node Management</h2>
+                    <div class="node-filters" style="display:flex;gap:12px;align-items:center;">
+                        <div class="search-box" style="position:relative;display:flex;align-items:center;">
+                            <svg style="position:absolute;left:10px;color:#666;" width="14" height="14"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="node-search" placeholder="Search IP or OS User..." autocomplete="off"
+                                style="background:#1e1e1e;border:1px solid #333;color:white;padding:6px 10px 6px 30px;border-radius:16px;outline:none;font-size:12px;width:200px;">
+                        </div>
+                        <select class="action-btn" id="node-status-filter"
+                            style="background:#1e1e1e;color:white;border:1px solid #333;border-radius:16px;padding:6px 14px;font-family:'Inter';font-size:12px;outline:none;cursor:pointer;">
+                            <option value="All">All Statuses</option>
+                            <option value="Checking">🟢 Active Checking</option>
+                            <option value="Idle">⚪ Idle Processing</option>
+                            <option value="Offline">🔴 Offline</option>
+                        </select>
+                        <button class="icon-btn text-danger" id="btn-kill-offline" title="Delete All Offline from DB">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path
+                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Node KPIs -->
+                <div class="node-kpis"
+                    style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px;margin-bottom:24px;">
+                    <div class="stat-card" style="padding:16px;">
+                        <div style="flex:1;">
+                            <div class="stat-label">Total Known Nodes</div>
+                            <div class="stat-value" id="nkpi-total" style="font-size:24px;">0</div>
+                        </div>
+                        <div class="stat-icon" style="background:#1e1e1e;color:var(--text-secondary);"><svg width="18"
+                                height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg></div>
+                    </div>
+                    <div class="stat-card" style="padding:16px;">
+                        <div style="flex:1;">
+                            <div class="stat-label">Avg Global Speed</div>
+                            <div class="stat-value" id="nkpi-speed" style="font-size:24px;color:#6366f1;">0<span
+                                    style="font-size:14px;color:#555;"> /m</span></div>
+                        </div>
+                        <div class="stat-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><svg width="18"
+                                height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg></div>
+                    </div>
+                    <div class="stat-card" style="padding:16px;flex:1;">
+                        <div style="flex:1;overflow:hidden;">
+                            <div class="stat-label">Top Fetcher (Hits)</div>
+                            <div class="stat-value" id="nkpi-top-ip"
+                                style="font-size:18px;font-family:monospace;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                                —</div>
+                            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;"><span
+                                    id="nkpi-top-hits" style="color:var(--text-primary);font-weight:600;">0</span> hits
+                                found</div>
+                        </div>
+                        <div class="stat-icon" style="background:rgba(234,179,8,0.1);color:#eab308;"><svg width="18"
+                                height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg></div>
+                    </div>
+                </div>
+
+                <!-- Unified Grid -->
+                <div class="cards-grid" id="nodes-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- ═══════════════════ LIVE ACCOUNTS SECTION ═══════════════════════ -->
+            <div class="content-section" id="section-live">
+                <div class="node-action-bar"
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+                    <h2 class="section-title" style="margin:0;">Live Hits Stream</h2>
+                    <div class="node-filters" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                        <div class="search-box" style="position:relative;display:flex;align-items:center;">
+                            <svg style="position:absolute;left:10px;color:#666;" width="14" height="14"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="live-search" placeholder="Search Email, Pass, IP, Extras..."
+                                autocomplete="off"
+                                style="background:#1e1e1e;border:1px solid #333;color:white;padding:6px 10px 6px 30px;border-radius:16px;outline:none;font-size:12px;width:240px;">
+                        </div>
+
+                        <!-- Bulk Actions -->
+                        <div style="display:flex;gap:6px;border-left:1px solid #333;padding-left:12px;">
+                            <button class="action-btn" id="btn-export-csv" title="Export Current View to CSV"
+                                style="display:flex;align-items:center;gap:6px;background:rgba(99,102,241,0.1);color:#6366f1;border:1px solid rgba(99,102,241,0.3);">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Export CSV
+                            </button>
+                            <button class="action-btn" id="btn-copy-selected" title="Copy Selected Combos to Clipboard"
+                                style="display:flex;align-items:center;gap:6px;background:#1e1e1e;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy Lines
+                            </button>
+                            <button class="icon-btn text-danger" id="btn-delete-selected" title="Delete Selected">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                            </button>
+                            <button class="icon-btn text-danger" id="btn-delete-all" title="Delete ALL Hits">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="live-tabs" id="live-filter-tabs"
+                    style="border-bottom:1px solid var(--border-color);padding-bottom:15px;margin-bottom:20px;display:flex;gap:10px;overflow-x:auto;">
+                    <!-- Filter chips populated by JS with counters -->
+                    <button class="live-tab active" data-filter="All">All <span class="tab-count">0</span></button>
+                    <button class="live-tab" data-filter="Hits">Hits <span class="tab-count">0</span></button>
+                    <button class="live-tab" data-filter="Hypixel">Hypixel <span class="tab-count">0</span></button>
+                    <button class="live-tab" data-filter="XGPU">XGPU <span class="tab-count">0</span></button>
+                    <button class="live-tab" data-filter="XGP">XGP <span class="tab-count">0</span></button>
+                    <button class="live-tab" data-filter="Valid Mail">Mail <span class="tab-count">0</span></button>
+                    <button class="live-tab" data-filter="2FA">2FA <span class="tab-count">0</span></button>
+                    <button class="live-tab" data-filter="Normal">Normal <span class="tab-count">0</span></button>
+                </div>
+
+                <div class="cards-grid" id="live-accounts-grid"
+                    style="grid-template-columns:repeat(auto-fill, minmax(360px, 1fr));">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            <div class="content-section" id="section-news">
+                <div class="node-action-bar" style="margin-bottom:20px;">
+                    <h2 class="section-title" style="margin:0;">News Broadcast Engine</h2>
+                    <p style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Publish real-time rich alerts
+                        and engine updates directly to the client network.</p>
+                </div>
+
+                <div class="cards-grid" style="grid-template-columns: 1fr;">
+                    <div class="user-card" style="padding:20px;display:flex;flex-direction:column;gap:12px;">
+                        <h3 style="margin:0;font-size:15px;color:var(--primary);" id="news-editor-title">Publish New
+                            Broadcast</h3>
+                        <input type="hidden" id="news-id-edit" value="">
+                        <div style="display:flex;gap:10px;">
+                            <input type="text" id="news-title" placeholder="Broadcast Headline..."
+                                style="flex:1;background:#1e1e1e;border:1px solid #333;color:white;padding:10px;border-radius:8px;font-family:'Inter';outline:none;">
+                            <select id="news-badge"
+                                style="background:#1e1e1e;border:1px solid #333;color:white;padding:10px 16px;border-radius:8px;outline:none;font-family:'Inter';cursor:pointer;">
+                                <option value="NEW">NEW</option>
+                                <option value="UPDATE">UPDATE</option>
+                                <option value="IMPORTANT">IMPORTANT</option>
+                                <option value="FIX">HOTFIX</option>
+                            </select>
+                        </div>
+                        <input type="text" id="news-image" placeholder="Cover Image URL (e.g. https://...)"
+                            style="background:#1e1e1e;border:1px solid #333;color:white;padding:10px;border-radius:8px;font-family:'Inter';outline:none;">
+                        <textarea id="news-desc" placeholder="Details or Changelog Message..."
+                            style="background:#1e1e1e;border:1px solid #333;color:white;padding:10px;border-radius:8px;min-height:80px;resize:vertical;font-family:'Inter';outline:none;"></textarea>
+
+                        <div style="display:flex;justify-content:flex-end;gap:10px;">
+                            <button id="btn-cancel-edit"
+                                style="display:none;background:transparent;border:1px solid #333;color:var(--text-secondary);padding:10px 20px;border-radius:8px;cursor:pointer;font-family:'Inter';font-size:13px;">Cancel</button>
+                            <button class="action-btn" id="btn-publish-news"
+                                style="display:flex;align-items:center;gap:8px;background:rgba(99,102,241,0.1);color:#6366f1;border:1px solid rgba(99,102,241,0.3);padding:10px 24px;border-radius:8px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                                <span id="publish-text">Push to Network</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin:32px 0 16px 0;">
+                    <h3 style="margin:0;font-size:15px;color:var(--text-secondary);">Currently Published</h3>
+                </div>
+                <div class="cards-grid" id="news-grid"
+                    style="grid-template-columns:repeat(auto-fill, minmax(360px, 1fr));">
+                    <!-- Javascript logic dynamically populates news-grid -->
+                </div>
+            </div>
+
+            <!-- ═══════════════════ NOTIFY ALL SECTION ══════════════════════ -->
+            <div class="content-section" id="section-notify">
+                <div class="node-action-bar" style="margin-bottom:20px;">
+                    <h2 class="section-title" style="margin:0;">Notify All Users</h2>
+                    <p style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Send an instant push
+                        notification (system tray &amp; in-app) to all online nodes at once.</p>
+                </div>
+
+                <div class="cards-grid" style="grid-template-columns: 1fr;">
+                    <div class="user-card" style="padding:24px;display:flex;flex-direction:column;gap:14px;">
+                        <!-- Online count badge -->
+                        <div
+                            style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1e1e1e;border:1px solid #333;border-radius:10px;">
+                            <div
+                                style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;flex-shrink:0;">
+                            </div>
+                            <span style="font-size:13px;color:var(--text-secondary);">Targeting&nbsp;<strong
+                                    id="notify-online-count" style="color:#e8e8e8;">0</strong>&nbsp;online
+                                node(s)</span>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <label style="color:#a0a0a0;font-size:12px;">Notification Title</label>
+                            <input type="text" id="notify-title" placeholder="e.g. Server Announcement"
+                                style="background:#1e1e1e;border:1px solid #333;color:white;padding:10px 14px;border-radius:8px;font-family:'Inter';outline:none;font-size:13px;">
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <label style="color:#a0a0a0;font-size:12px;">Message</label>
+                            <textarea id="notify-msg" placeholder="Type your notification message..."
+                                style="background:#1e1e1e;border:1px solid #333;color:white;padding:10px 14px;border-radius:8px;font-family:'Inter';outline:none;font-size:13px;min-height:90px;resize:vertical;"></textarea>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <label style="color:#a0a0a0;font-size:12px;">Notification Type</label>
+                            <select id="notify-type"
+                                style="background:#1e1e1e;border:1px solid #333;color:white;padding:10px 14px;border-radius:8px;outline:none;font-family:'Inter';cursor:pointer;font-size:13px;">
+                                <option value="info">Info</option>
+                                <option value="warning">Warning</option>
+                                <option value="update">Update</option>
+                                <option value="error">Alert</option>
+                            </select>
+                        </div>
+
+                        <button class="action-btn" id="btn-notify-all"
+                            style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(168,85,247,0.15));color:#a78bfa;border:1px solid rgba(167,139,250,0.35);padding:12px 24px;border-radius:10px;font-size:14px;font-weight:600;transition:all 0.2s;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                            Send to All Nodes
+                        </button>
+
+                        <!-- Status feedback -->
+                        <div id="notify-status"
+                            style="display:none;padding:10px 14px;background:#1e1e1e;border:1px dashed #444;border-radius:8px;font-size:13px;color:#22c55e;text-align:center;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification History -->
+                <div style="margin-top:28px;">
+                    <h3 style="margin:0 0 14px 0;font-size:14px;color:var(--text-secondary);">Recent Broadcasts</h3>
+                    <div id="notify-history" style="display:flex;flex-direction:column;gap:8px;">
+                        <div style="font-size:12px;color:#555;text-align:center;padding:20px;">No broadcasts sent yet.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div> <!-- End App Container -->
+
+    <!-- Floating Bottom Navigation -->
+    <nav class="floating-nav">
+        <button class="nav-btn active" data-section="section-dashboard" title="Dashboard">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="9"></rect>
+                <rect x="14" y="3" width="7" height="5"></rect>
+                <rect x="14" y="12" width="7" height="9"></rect>
+                <rect x="3" y="16" width="7" height="5"></rect>
+            </svg>
+        </button>
+        <button class="nav-btn" data-section="section-checkers" title="Active Nodes">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        </button>
+        <button class="nav-btn" data-section="section-live" title="Live Accounts">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+            </svg>
+        </button>
+        <button class="nav-btn" data-section="section-news" title="News & Broadcasts">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2">
+                </path>
+                <path d="M18 14h-8"></path>
+                <path d="M15 18h-5"></path>
+                <path d="M10 6h8v4h-8V6Z"></path>
+            </svg>
+        </button>
+        <button class="nav-btn" data-section="section-notify" title="Notify All Users" style="position:relative;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Details Modal -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-ip">0.0.0.0</h3>
+                    <span id="modal-version-badge"
+                        style="font-size:11px;color:var(--text-secondary);font-family:monospace;"></span>
+                </div>
+                <button class="close-btn" id="modal-close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-tabs">
+                    <button class="modal-tab active" data-tab="overview">Overview</button>
+                    <button class="modal-tab" data-tab="logs">Live Logs</button>
+                    <button class="modal-tab" data-tab="accounts">Accounts</button>
+                    <button class="modal-tab" data-tab="message">Message</button>
+                </div>
+
+                <div class="tab-content active" id="tab-overview">
+                    <div class="modal-stat-row"><span>Status:</span> <span id="modal-status">Offline</span></div>
+                    <div class="modal-stat-row"><span>Uptime:</span> <span id="modal-uptime">0s</span></div>
+                    <div class="modal-stat-row"><span>Progress:</span> <span id="modal-progress">0 / 0</span></div>
+                    <div class="modal-stat-row"><span>Hits:</span> <span id="modal-hits" style="color:#e8e8e8;">0</span>
+                    </div>
+                    <div class="modal-stat-row"><span>App Version:</span> <span id="modal-app-version"
+                            style="font-family:monospace;">—</span></div>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" id="modal-bar"></div>
+                    </div>
+                    <!-- Mini Speed Chart per node -->
+                    <div style="margin-top:12px;">
+                        <span style="font-size:11px;color:var(--text-secondary);">Check speed (last 6 cycles)</span>
+                        <div style="position: relative; width: 100%; height: 70px; margin-top: 6px;">
+                            <canvas id="modal-speed-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-logs">
+                    <div class="logs-console" id="modal-logs-box">Waiting for logs...</div>
+                </div>
+
+                <div class="tab-content" id="tab-accounts">
+                    <div class="cards-grid" id="modal-accounts-grid"
+                        style="grid-template-columns:1fr;max-height:350px;overflow-y:auto;padding-right:5px;"></div>
+                </div>
+
+                <div class="tab-content" id="tab-message">
+                    <div style="display:flex;flex-direction:column;gap:12px;margin-top:5px;">
+                        <div>
+                            <label style="color:#a0a0a0;font-size:12px;display:block;margin-bottom:4px;">Message
+                                Text</label>
+                            <textarea id="msg-text" placeholder="Type your message here..."
+                                style="width:100%;height:80px;background:var(--bg-main);border:1px solid #333;color:#fff;padding:8px;border-radius:8px;font-family:'Inter';resize:none;"></textarea>
+                        </div>
+                        <div>
+                            <label style="color:#a0a0a0;font-size:12px;display:block;margin-bottom:4px;">Delivery
+                                Method</label>
+                            <select id="msg-method"
+                                style="width:100%;background:var(--bg-main);border:1px solid #333;color:#fff;padding:8px;border-radius:8px;outline:none;">
+                                <option value="window">Popup Window (OK/Close)</option>
+                                <option value="notification">In-App Notification</option>
+                            </select>
+                        </div>
+                        <div id="notification-options" style="display:none;flex-direction:column;gap:12px;">
+                            <div>
+                                <label
+                                    style="color:#a0a0a0;font-size:12px;display:block;margin-bottom:4px;">Notification
+                                    Type</label>
+                                <select id="msg-type"
+                                    style="width:100%;background:var(--bg-main);border:1px solid #333;color:#fff;padding:8px;border-radius:8px;outline:none;">
+                                    <option value="info">Info</option>
+                                    <option value="warning">Warning</option>
+                                    <option value="error">Error</option>
+                                    <option value="new">New</option>
+                                    <option value="update">Update</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="color:#a0a0a0;font-size:12px;display:block;margin-bottom:4px;">Image URL
+                                    (Optional)</label>
+                                <input type="text" id="msg-img" placeholder="https://..."
+                                    style="width:100%;background:var(--bg-main);border:1px solid #333;color:#fff;padding:8px;border-radius:8px;">
+                            </div>
+                        </div>
+                        <button class="action-btn" id="btn-send-msg"
+                            style="width:100%;margin-top:5px;justify-content:center;padding:10px;display:flex;align-items:center;gap:8px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                            Send Message
+                        </button>
+                        <div
+                            style="margin-top:10px;padding:12px;border:1px dashed #444;border-radius:8px;background:#1e1e1e;">
+                            <span style="font-size:12px;color:var(--text-secondary);display:block;">Latest Message
+                                Status:</span>
+                            <span id="msg-status-indicator" style="font-size:14px;font-weight:600;color:#dbdee1;">No
+                                pending messages</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="display:flex;gap:10px;">
+                <button class="action-btn text-danger" id="btn-kill"
+                    style="flex:1;justify-content:center;display:flex;align-items:center;gap:8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    Kill Process
+                </button>
+                <button class="action-btn" id="btn-ban"
+                    style="flex:1;justify-content:center;display:flex;align-items:center;gap:8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                        </path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    Ban IP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
